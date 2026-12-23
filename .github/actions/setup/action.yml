@@ -14,6 +14,9 @@ runs:
     - uses: subosito/flutter-action@v2
       with: { flutter-version: "3.27.4", channel: stable, cache: true }
     - uses: android-actions/setup-android@v3
+      # The default list includes the retired "tools" package, which sdkmanager can
+      # no longer find, so every job stopped here. Platform tools are all we need.
+      with: { packages: platform-tools }
     - uses: gradle/actions/setup-gradle@v4
     - name: Dependencies
       shell: bash
