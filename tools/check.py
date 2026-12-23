@@ -68,6 +68,8 @@ def main() -> int:
         else:
             step("eslint", ["pnpm", "exec", "eslint", "."])
             step("prettier", ["pnpm", "exec", "prettier", "--check", "."])
+            # Packages import @kuuma/contracts through its dist/ types, which only a build makes.
+            step("contracts build", ["pnpm", "--filter", "@kuuma/contracts", "run", "build"])
             step("tsc", ["pnpm", "-r", "run", "typecheck"])
 
     if failures:
