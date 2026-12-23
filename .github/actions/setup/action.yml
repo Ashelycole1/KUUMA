@@ -27,6 +27,6 @@ runs:
         done
         uv sync --python 3.12
         pnpm install --frozen-lockfile
-        for d in packages/contracts/generated/dart packages/lang/dart packages/ui modules/*/flutter apps/*; do
+        for d in packages/contracts/generated/dart packages/lang/dart packages/ui modules/*/flutter apps/*/; do
           (cd "$d" && flutter pub get)
         done
