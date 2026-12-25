@@ -135,6 +135,13 @@ def test_artifact_scan(tmp_path):
         "ok.jsonl",
         '{"event":"alert.created","severity":"high","alert_id":"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"}\n',
     )
+    write(
+        logs,
+        "logcat.txt",
+        "companion.advice.planned flag_id=3792673d-c5f6-4c27-8cf0-bd4bc2dad65d category=insult crisis=false took=12ms\n"
+        "casefile.case.escalated reason=repeated_incidents\n"
+        "debug.scenario.done messages=7 events=36\n",
+    )
     assert privacy_scan.scan_artifacts(logs) == []
     write(logs, "bad.jsonl", '{"event":"x","note":"you are so stupid and nobody likes you"}\n')
     write(logs, "dump.sql", "INSERT INTO t VALUES ('+256 772 123456');\n")
