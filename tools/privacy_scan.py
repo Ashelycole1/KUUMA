@@ -57,7 +57,9 @@ TEST_PATH = re.compile(
 # Files that hold test data about phone numbers on purpose (scanner/guard/redactor self-tests).
 ALLOWLIST_FILE = ROOT / "tools" / "privacy_allowlist.txt"
 
-WORD = re.compile(r"[^\W\d_]{2,}", re.UNICODE)
+# A plain word: letters only, perhaps with quotes or punctuation around it. Structured log
+# fields such as "companion.advice.planned" or "category=insult" are not plain words.
+PLAIN_WORD = re.compile(r"""^["'(\[]*[^\W\d_]{2,}["').,!?;:\]]*$""", re.UNICODE)
 
 
 def looks_like_phone(s: str) -> bool:
@@ -65,8 +67,11 @@ def looks_like_phone(s: str) -> bool:
 
 
 def message_like(s: str) -> bool:
-    """Free text: five or more words of letters, e.g. 'you are so stupid nobody likes you'."""
-    return len(WORD.findall(s)) >= 5 and " " in s.strip()
+    """Free text: five or more plain words, e.g. 'you are so stupid nobody likes you'.
+
+    Only whole space-separated words count, so a structured line of event names and
+    key=value fields, like 'companion.advice.planned category=insult crisis=false', passes."""
+    return sum(1 for token in s.split() if PLAIN_WORD.match(token)) >= 5
 
 
 def allowlist() -> set[str]:

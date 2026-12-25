@@ -29,6 +29,9 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
+          # The default data partition on the API 21 image is too small for the debug APK
+          # (INSTALL_FAILED_INSUFFICIENT_STORAGE), so the app never installed there.
+          disk-size: 4096M
           script: |
             adb install -r apps/child-app/build/app/outputs/flutter-apk/app-debug.apk
             adb shell am start -W -n ug.kuuma.child/.MainActivity
